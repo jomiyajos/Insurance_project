@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assigned Campaigns</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f9;
+    }
+
+    .wrapper {
+      display: flex;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1001;
+      height: 56px;
+      background-color: #042d56;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .toggle-btn {
+      font-size: 1.2rem;
+      background: none;
+      border: none;
+      color: #fff;
+      margin-right: 20px;
+      display: none;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #042d56;
+      color: #fff;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+      height: 100vh;
+      padding-top: 56px;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 15px 20px;
+      color:  #fff;
+      text-decoration: none;
+    }
+
+    .sidebar a.active,
+    .sidebar a:hover {
+      background-color: #085099ba;
+      color: #fff;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 20px;
+      margin-left: 240px;
+      margin-top: 56px;
+      overflow-y: auto;
+    }
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: auto; /* let it expand naturally */
+}
+
+
+.campaign-header {
+  margin-top: 10px;
+width: 100%;
+  aspect-ratio: unset;
+  padding: 0;}
+
+.campaign-body {
+  flex-grow: 1;
+  overflow: hidden;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+    .campaign-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+
+
+
+    .default-bg {
+      background: linear-gradient(135deg, #28a745, #218838);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.5rem;
+    }
+
+
+    .campaign-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #042d56;
+      margin-bottom: 6px;
+    }
+
+    .campaign-meta small {
+      font-size: 0.85rem;
+      color: #6c757d;
+    }
+
+.campaign-desc {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  margin-bottom: 6px;
+  color: #555;
+  display: block;
+  overflow: visible;
+  text-overflow: unset;
+  -webkit-box-orient: unset;
+  -webkit-line-clamp: unset;
+}
+
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 56px;
+        height: calc(100% - 56px);
+        z-index: 1000;
+      }
+
+      .sidebar.show {
+        left: 0;
+      }
+
+      .toggle-btn {
+        display: inline-block;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <button class="toggle-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+  <span>Agent Panel — Welcome, {{ user.get_full_name }}</span>
+</div>
+
+<div class="wrapper">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <a href="{% url 'agent_dashboard' %}"><i class="fas fa-home mr-2"></i>Dashboard</a>
+    <a href="{% url 'assigned_campaigns' %}" class="active"><i class="fas fa-bullhorn mr-2"></i>Campaigns</a>
+    <a href="{% url 'agent_view_clients' %}"><i class="fas fa-users mr-2"></i>Clients</a>
+    <a href="{% url 'view_profile' %}"><i class="fas fa-user-circle mr-2"></i>Profile</a>
+    <a href="{% url 'edit_profile' %}"><i class="fas fa-user-edit mr-2"></i>Edit Profile</a>
+    <a href="{% url 'reset_password' %}"><i class="fas fa-key mr-2"></i>Reset Password</a>
+    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h3 class="mb-4">Your Campaigns</h3>
+
+    {% if messages %}
+      {% for m in messages %}
+        <div class="alert alert-{{ m.tags }}">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="row">
+      {% for c in campaigns %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="campaign-card">
+            {% if c.image %}
+<div class="campaign-header p-0">
+<img src="{{ c.image.url }}" class="img-fluid w-100" style="height: 200px; object-fit: contain;" alt="{{ c.name }}">
+</div>
+            {% else %}
+              <div class="campaign-header default-bg">
+                <i class="fas fa-bullhorn"></i>
+              </div>
+            {% endif %}
+            <div class="campaign-body">
+              <h5 class="campaign-title">{{ c.name }}</h5>
+              <div class="campaign-meta">
+                <small><i class="fas fa-map-marker-alt mr-1"></i>{{ c.place }}</small>
+                <small><i class="fas fa-calendar-alt ml-3 mr-1"></i>{{ c.date }} {{ c.time }}</small>
+              </div>
+              <p class="campaign-desc">{{ c.description|truncatewords:25 }}</p>
+              <a href="{% url 'add_client' c.id %}" class="btn btn-outline-info btn-block mt-auto">Add Client</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12"><p>No campaigns assigned.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+  }
+</script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

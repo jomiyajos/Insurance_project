@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client Details - {{ client.first_name }} {{ client.last_name }}</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+    }
+    .wrapper {
+      display: flex;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 240px;
+      background-color: #042d56;
+      color: #fff;
+      flex-shrink: 0;
+      height: 100vh;
+      padding-top: 56px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transition: all 0.3s ease;
+    }
+    @media (min-width: 769px) {
+      .main-content {
+        margin-left: 240px;
+      }
+    }
+    .sidebar h4 {
+      padding: 20px;
+      margin: 0;
+      text-align: center;
+      background-color: #212529;
+    }
+    .sidebar a {
+      display: block;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .sidebar a.active,
+    .sidebar a:hover {
+      background-color: #085099ba;
+      color: #fff;
+    }
+    .main-content {
+      flex-grow: 1;
+      padding: 20px 40px;
+      margin-top: 56px;
+      overflow-y: auto;
+      min-height: calc(100vh - 56px);
+      background-color: #f8f9fa;
+    }
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1001;
+      height: 56px;
+      background-color: #042d56;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+    .toggle-btn {
+      font-size: 1.2rem;
+      background: none;
+      border: none;
+      color: #fff;
+      margin-right: 20px;
+      display: none;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 56px;
+        height: calc(100% - 56px);
+        z-index: 1000;
+      }
+      .sidebar.show {
+        left: 0;
+      }
+      .toggle-btn {
+        display: inline-block;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+      }
+    }
+
+    .details-container {
+      max-width: 900px;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      margin: auto;
+    }
+    .details-container h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .row-detail {
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .row-detail > div:first-child {
+      flex: 0 0 180px;
+      font-weight: 600;
+      color: #333;
+      text-align: left;
+    }
+    .row-detail > div:last-child {
+      flex: 1;
+      color: #000;
+      text-align: left;
+    }
+    .row-detail > div {
+      padding: 5px 0;
+    }
+
+    @media (max-width: 576px) {
+      .row-detail {
+        flex-direction: column;
+      }
+      .row-detail > div:first-child,
+      .row-detail > div:last-child {
+        flex: none;
+        width: 100%;
+      }
+    }
+
+    hr {
+      margin: 30px 0;
+      border-top: 1px solid #c6b6b6;
+    }
+    h3 {
+      text-align: center;
+      color: #a70707;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="toggle-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+  <span>Agent Panel — Welcome, {{ user.get_full_name }}</span>
+</div>
+
+<div class="wrapper">
+  <div class="sidebar" id="sidebar">
+    <a href="{% url 'agent_dashboard' %}"><i class="fas fa-home mr-2"></i>Dashboard</a>
+    <a href="{% url 'assigned_campaigns' %}"><i class="fas fa-bullhorn mr-2"></i>Campaigns</a>
+    <a href="{% url 'agent_view_clients' %}" class="active"><i class="fas fa-users mr-2"></i>Clients</a>
+    <a href="{% url 'view_profile' %}"><i class="fas fa-user-circle mr-2"></i>Profile</a>
+    <a href="{% url 'edit_profile' %}"><i class="fas fa-user-edit mr-2"></i>Edit Profile</a>
+    <a href="{% url 'reset_password' %}"><i class="fas fa-key mr-2"></i>Reset Password</a>
+    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+  </div>
+
+  <div class="main-content">
+    <div class="details-container">
+      <h2>Client Details</h2>
+      <hr>
+      <h3>{{ client.first_name }} {{ client.last_name }}</h3>
+      <hr>
+
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags }}">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="row-detail"><div>Full Name:</div><div>{{ client.first_name }} {{ client.last_name }}</div></div>
+      <div class="row-detail"><div>Email:</div><div>{{ client.email }}</div></div>
+      <div class="row-detail"><div>Phone:</div><div>{{ client.phone }}</div></div>
+      <div class="row-detail"><div>Gender:</div><div>{{ client.get_gender_display }}</div></div>
+      <div class="row-detail"><div>Age:</div><div>{{ client.age }}</div></div>
+      <div class="row-detail"><div>Date of Birth:</div><div>{{ client.dob|date:"Y-m-d" }}</div></div>
+      <div class="row-detail"><div>Campaign:</div><div>{{ client.campaign.name }}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Aadhaar:</div><div>{{ client.aadhar }}</div></div>
+      <div class="row-detail"><div>PAN:</div><div>{{ client.pan }}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Qualification:</div><div>{{ client.qualification }}</div></div>
+      <div class="row-detail"><div>Job:</div><div>{{ client.job }}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Address:</div><div>{{ client.address }}</div></div>
+      <div class="row-detail"><div>Pincode:</div><div>{{ client.pincode }}</div></div>
+      <div class="row-detail"><div>Annual Income:</div><div>{{ client.annual_income }}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Marital Status:</div><div>{{ client.marital_status }}</div></div>
+      <div class="row-detail"><div>Children:</div><div>{{ client.children }}</div></div>
+      <div class="row-detail"><div>Heard About Us:</div><div>{{ client.heard_about }}</div></div>
+      <div class="row-detail"><div>Existing Policy:</div><div>{% if client.existing_policy %}Yes{% else %}No{% endif %}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Agent Visited Policy:</div><div>{{ client.visited_policy }}</div></div>
+      <div class="row-detail"><div>Willingness to Purchase Insurance:</div><div>{% if client.willing_purchase %}Yes{% else %}No{% endif %}</div></div>
+      <div class="row-detail"><div>Willingness to Switch Insurance:</div><div>{{ client.willing_switch|yesno:"Yes,No" }}</div></div>
+      <div class="row-detail"><div>Willing to Share Previous Insurance:</div><div>{% if client.share_previous %}Yes{% else %}No{% endif %}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Previous Insurance Number:</div><div>{{ client.prev_number }}</div></div>
+      <div class="row-detail"><div>Previous Insurance Name:</div><div>{{ client.prev_name }}</div></div>
+      <div class="row-detail"><div>Previous Insurance Claimed:</div><div>{{ client.prev_claimed }}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Customer Service Satisfaction:</div><div>{{ client.service_satisfaction }}</div></div>
+      <div class="row-detail"><div>Claim Satisfaction:</div><div>{{ client.claim_satisfaction }}</div></div>
+
+      <hr>
+
+      <div class="row-detail"><div>Customer Preferences:</div><div>{{ client.preferences }}</div></div>
+      <div class="row-detail"><div>Agent Note:</div><div>{{ client.agent_note }}</div></div>
+
+      <div class="d-flex justify-content-center mt-4">
+        <a href="{% url 'agent_view_clients' %}" class="btn btn-secondary">Back to Clients</a>
+        <a href="{% url 'edit_client' client.id %}" class="btn btn-danger ml-2">Edit Client</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+  }
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

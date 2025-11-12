@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Clients - Admin Panel</title>
+  <link
+    rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+  />
+  <style>
+    /* Reset and basics */
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      overflow-x: hidden;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Fixed header/navbar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 220px;
+      width: calc(100% - 220px);
+      height: 60px;
+      background-color:  #042d56;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding-left: 30px;
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      z-index: 1050;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Sidebar */
+    nav.sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background:  #042d56;
+      color: #fff;
+      padding-top: 20px;
+      transition: transform 0.3s ease;
+      z-index: 1060;
+      overflow-y: auto;
+    }
+    nav.sidebar h4 {
+      margin-bottom: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: #fff;
+      user-select: none;
+    }
+    nav.sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      border-left: 4px solid transparent;
+      transition: background 0.3s, border-left 0.3s;
+    }
+    nav.sidebar a:hover,
+    nav.sidebar a.active {
+      background:  #085099ba;
+      border-left: 4px solid #0d6efd;
+      font-weight: 700;
+    }
+
+    /* Main content */
+    main {
+      margin-left: 220px;
+      padding: 90px 40px 40px;
+      width: calc(100% - 220px);
+      color: #212529;
+      transition: margin-left 0.3s ease;
+    }
+
+    h2 {
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: #212529;
+    }
+
+    /* Table responsiveness */
+    .table-responsive {
+      height: 100%;
+      overflow-y: auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    table.table {
+      margin-bottom: 0;
+    }
+    table thead.thead {
+      background-color:#042d56;
+      color: white;
+    }
+    table tbody tr:hover {
+      background-color: #f1f3f5;
+    }
+
+    /* Mobile toggle button */
+#sidebarToggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1101;
+  background: #042d56; /* Matches header/sidebar */
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+
+    /* Overlay */
+    #overlay {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 100vw;
+      height: calc(100vh - 60px);
+      background: rgba(0,0,0,0.4);
+      display: none;
+      z-index: 1050;
+    }
+    #overlay.show {
+      display: block;
+    }
+
+    /* Responsive */
+      @media (max-width: 991.98px) {
+    nav.sidebar {
+      transform: translateX(-100%);
+      width: 220px;
+      top: 60px;
+      height: calc(100vh - 60px);
+    }
+      nav.sidebar.show {
+        transform: translateX(0);
+      }
+      main {
+        margin-left: 0;
+        width: 100%;
+        padding: 80px 20px 20px;
+      }
+      header {
+        left: 0;
+        width: 100%;
+        padding-left: 60px;
+      }
+      #sidebarToggle {
+        display: block;
+      }
+    }
+
+    table {
+      font-size: 0.9rem;
+    }
+
+    .btn-sm.btn-info {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  min-width: 102px;
+  text-align: center;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+  </style>
+</head>
+<body>
+
+<button id="sidebarToggle" aria-label="Toggle Sidebar">&#9776;</button>
+<div id="overlay"></div>
+
+<header>
+  Admin Panel
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <h4>Admin Panel</h4>
+  <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+  <a href="{% url 'add_agent' %}">Add Agent</a>
+  <a href="{% url 'view_agents' %}">View Agents</a>
+  <a href="{% url 'add_campaign' %}">Add Campaign</a>
+  <a href="{% url 'view_campaigns' %}">View Campaigns</a>
+  <a href="{% url 'admin_view_clients' %}" class="active">View Clients</a>
+  <a href="{% url 'logout' %}">Logout</a>
+</nav>
+
+<main>
+  <h2 class="mb-4" style="color: #042d56; text-align: center;">Clients Registered by Agents</h2>
+
+  {% if messages %}
+    {% for msg in messages %}
+      <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if clients %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="thead">
+        <tr>
+          <th>#</th>
+          <th>Client Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Campaign</th>
+          <th>Agent</th>
+           <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in clients %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ c.first_name }} {{ c.last_name }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.phone }}</td>
+          <td>{{ c.campaign.name }}</td>
+          <td>{{ c.campaign.agent.user.get_full_name }}</td>
+          <td>
+      <a href="{% url 'client_detail' c.id %}" class="btn btn-sm btn-info">View Details</a>
+    </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p>No clients have been registered yet.</p>
+  {% endif %}
+</main>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const overlay = document.getElementById('overlay');
+
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('show');
+    overlay.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>

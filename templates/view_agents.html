@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View Agents ‑ Admin Panel</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <style>
+    /* ---------- base & layout ---------- */
+    html,body
+    {
+      margin:0;
+      height:100%;
+      font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+      background:#f8f9fa;
+      overflow-x:hidden
+    }
+    *,*::before,*::after
+    {
+      box-sizing:border-box
+    }
+
+    /* ---------- header ---------- */
+    header
+    {
+      position:fixed;
+      top:0;
+      left:220px;
+      width:calc(100% - 220px);
+      height:60px;
+      background: #042d56;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      padding:0 30px 0 100px;
+      font-weight:600;
+      font-size:1.35rem;
+      letter-spacing:.04em;
+      box-shadow:0 2px 6px rgba(0,0,0,.15);
+      z-index:1050}
+
+    /* ---------- sidebar ---------- */
+    nav.sidebar
+    {
+      position:fixed;
+      top:0;
+      left:0;
+      width:220px;
+      height:100%;
+      background: #042d56;
+      color:#fff;
+      padding-top:20px;
+      overflow-y:auto;
+      transition:transform .3s ease;
+      z-index:1060
+    }
+    nav.sidebar h4
+    {
+      text-align:center;
+      font-weight:700;
+      color:#fff;
+      margin-bottom:1rem
+    }
+    nav.sidebar a
+    {
+      display:block;
+      padding:12px 20px;
+      color:#fff;
+      text-decoration:none;
+      font-weight:500;
+      border-left:4px solid transparent;
+      transition:.3s}
+    nav.sidebar a:hover,nav.sidebar a.active
+    {
+      background: #085099ba;
+      border-left:4px solid #0d6efd;
+      font-weight:700}
+
+    /* ---------- main area ---------- */
+    main
+    {
+      margin-left:220px;
+      padding:90px 40px 40px;
+      width:calc(100% - 220px);
+      transition:margin-left .3s ease}
+
+    h2
+    {
+      font-weight:700;
+      color:#212529;
+      margin-bottom:2rem;
+      text-align:center}
+
+    /* ---------- table ---------- */
+    table.table
+    {
+      background:#fff;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 6px 15px rgba(0,0,0,.1)}
+    thead.thead
+    {
+      background-color:#042d56;
+      color:#fff}
+    tbody tr:hover
+    {
+      background:#f1f3f5
+    }
+    td img.thumb
+    {
+      width:60px;
+      height:60px;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid #ced4da}
+
+    /* ---------- mobile toggle & overlay ---------- */
+#sidebarToggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1101;
+  background: #042d56; /* Matches header/sidebar */
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+    #overlay
+    {
+      position:fixed;
+      top:60px;
+      left:0;
+      width:100vw;
+      height:calc(100vh - 60px);
+      background:rgba(0,0,0,.4);
+      display:none;
+      z-index:1050
+    }
+    #overlay.show
+    {
+      display:block}
+
+  @media (max-width: 991.98px) {
+    nav.sidebar {
+      transform: translateX(-100%);
+      width: 220px;
+      top: 60px;
+      height: calc(100vh - 60px);
+    }
+      nav.sidebar.show
+      {
+        transform:translateX(0)}
+      header
+      {
+        left:0;
+        width:100%;
+        padding-left:60px}
+      main
+      {
+        margin-left:0;
+        width:100%;
+        padding:80px 20px 20px}
+      #sidebarToggle
+      {
+        display:block}
+      table
+      {
+        font-size:.9rem}
+    }
+  </style>
+</head>
+<body>
+
+<button id="sidebarToggle" aria-label="Toggle Sidebar">&#9776;</button>
+<div id="overlay"></div>
+
+<header>Admin&nbsp;Panel</header>
+
+<nav class="sidebar" id="sidebar">
+  <h4>Admin Panel</h4>
+  <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+  <a href="{% url 'add_agent' %}">Add Agent</a>
+  <a href="{% url 'view_agents' %}" class="active">View Agents</a>
+  <a href="{% url 'add_campaign' %}">Add Campaign</a>
+  <a href="{% url 'view_campaigns' %}">View Campaigns</a>
+  <a href="{% url 'admin_view_clients' %}">View Clients</a>
+  <a href="{% url 'logout' %}">Logout</a>
+</nav>
+
+<main>
+  <h2>Agents List</h2>
+
+  {% if messages %}
+    {% for msg in messages %}
+      <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+    {% endfor %}
+  {% endif %}
+  {% if agents %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="thead">
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Username</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th style="width:110px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for agent in agents %}
+        <tr>
+          <td>
+            {% if agent.profile_pic %}
+              <img src="{{ agent.profile_pic.url }}" alt="pic" class="thumb">
+            {% else %}
+              <span class="text-muted">N/A</span>
+            {% endif %}
+          </td>
+          <td>{{ agent.user.first_name }}&nbsp;{{ agent.user.last_name }}</td>
+          <td>{{ agent.user.email }}</td>
+          <td>{{ agent.user.username }}</td>
+          <td>{{ agent.phone }}</td>
+          <td>{{ agent.address|default:"—" }}</td>
+          <td class="text-center">
+  <div class="d-flex flex-column align-items-center">
+    <a href="{% url 'edit_agent' agent.id %}" class="btn btn-warning btn-sm mb-2 w-100" style="min-width:90px;">Edit</a>
+    <a href="{% url 'delete_agent' agent.id %}" class="btn btn-danger btn-sm w-100"
+       style="min-width:90px;"
+       onclick="return confirm('Are you sure you want to delete this agent?')">Delete</a>
+  </div>
+</td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p>No agents found.</p>
+  {% endif %}
+</main>
+
+<script>
+  /* sidebar toggle */
+  const sidebar   = document.getElementById('sidebar');
+  const toggleBtn = document.getElementById('sidebarToggle');
+  const overlay   = document.getElementById('overlay');
+
+  toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('show');
+    overlay.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Edit Campaign – Admin</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+
+<style>
+  /* -------------  CORE LAYOUT ------------- */
+  html,body {
+    margin:0;
+    height:100%;
+    font-family:"Segoe UI",Tahoma,Verdana,sans-serif;
+    background:#f8f9fa;
+    overflow-x:hidden;
+  }
+  header {
+    position:fixed;
+    top:0;
+    left:220px;
+    height:60px;
+    width:calc(100% - 220px);
+    background: #042d56;
+    color:#fff;
+    font-weight:600;
+    font-size:1.4rem;
+    display:flex;
+    align-items:center;
+    padding-left:100px;
+    z-index:1050;
+    white-space:nowrap;
+  }
+  nav.sidebar {
+    position:fixed;
+    top:0;
+    left:0;
+    width:220px;
+    height:100%;
+    padding-top:20px;
+    background: #042d56;
+    color:#fff;
+    z-index:1030;
+  }
+  nav.sidebar a {
+    display:block;
+    padding:12px 20px;
+    color:#fff;
+    text-decoration:none;
+  }
+  nav.sidebar a:hover, nav.sidebar a.active {
+    background: #085099ba;
+    border-left:4px solid #0d6efd;
+    font-weight:700;
+  }
+
+  /* -------------  MAIN AREA ------------- */
+  main {
+    margin-left:220px;
+    padding:90px 20px 40px;
+    transition:margin-left .3s ease;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+
+  /* -------------  CARD ------------- */
+  .card {
+    width:100%;
+    max-width:550px;
+    border:1px solid #dee2e6;
+    border-radius:.5rem;
+    background:#fff;
+    box-shadow:0 4px 10px rgba(0,0,0,.05);
+  }
+
+  label {
+    font-weight:600;
+  }
+  .form-control:focus {
+    box-shadow:none;
+    border-color:#0d6efd;
+  }
+  .error-msg {
+    color:#dc3545;
+    font-size:.85rem;
+  }
+  .is-invalid {
+    border-color:#dc3545;
+  }
+  button[type=submit] {
+    font-size:1.05rem;
+    font-weight:600;
+    padding:.55rem 2rem;
+  }
+  img.campaign-img {
+    max-width: 100%;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+  }
+
+  /* -------------  SIDEBAR TOGGLE (mobile) ------------- */
+#sidebarToggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1101;
+  background: #042d56; /* Matches header/sidebar */
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+  #overlay {
+    position:fixed;
+    top:60px;
+    left:0;
+    width:100vw;
+    height:calc(100vh - 60px);
+    background:rgba(0,0,0,.4);
+    display:none;
+    z-index:1050;
+  }
+
+  /* -------------  RESPONSIVE ------------- */
+  @media (max-width: 991.98px) {
+    nav.sidebar {
+      transform: translateX(-100%);
+      width: 220px;
+      top: 60px;
+      height: calc(100vh - 60px);
+    }
+    nav.sidebar.show {
+      transform:translateX(0);
+    }
+    header {
+      left:0;
+      width:100%;
+      padding-left:60px;
+    }
+    #sidebarToggle {
+      display:block;
+    }
+    main {
+      margin-left:0;
+      padding:80px 15px;
+    }
+  }
+  @media(max-width:575.98px) {
+    main {
+      padding-top:90px;  /* extra breathing room on very small screens */
+    }
+  }
+  h3 {
+    color: #042d56;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 40px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<button id="sidebarToggle">&#9776;</button>
+<div id="overlay"></div>
+
+<header>Admin Panel</header>
+
+<nav class="sidebar" id="sidebar">
+  <h4 class="text-center font-weight-bold mb-3">Admin Panel</h4>
+  <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+  <a href="{% url 'add_agent' %}">Add Agent</a>
+  <a href="{% url 'view_agents' %}">View Agents</a>
+  <a href="{% url 'add_campaign' %}">Add Campaign</a>
+  <a href="{% url 'view_campaigns' %}" class="active">View Campaigns</a>
+  <a href="{% url 'admin_view_clients' %}">View Clients</a>
+  <a href="{% url 'logout' %}">Logout</a>
+</nav>
+
+<main>
+  <div class="card p-4">
+    <h3>Edit Campaign</h3>
+
+    {% if messages %}
+      {% for m in messages %}
+        <div class="alert alert-{{ m.tags }} w-100">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form id="editCampaignForm" method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      
+      <div class="form-row">
+        <div class="form-group col-12 col-md-6">
+          <label>Campaign Name *</label>
+          <input type="text" name="name" id="name" class="form-control" required value="{{ campaign.name }}">
+          <div id="name_error" class="error-msg"></div>
+        </div>
+        <div class="form-group col-12 col-md-6">
+          <label>Place *</label>
+          <input type="text" name="place" id="place" class="form-control" required value="{{ campaign.place }}">
+          <div id="place_error" class="error-msg"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea name="description" id="description" rows="3" class="form-control" required>{{ campaign.description }}</textarea>
+        <div id="description_error" class="error-msg"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-12 col-md-6">
+          <label>Date *</label>
+          <input type="date" name="date" id="date" class="form-control" required value="{{ campaign.date|date:'Y-m-d' }}">
+          <div id="date_error" class="error-msg"></div>
+        </div>
+        <div class="form-group col-12 col-md-6">
+          <label>Time *</label>
+          <input type="time" name="time" id="time" class="form-control" required value="{{ campaign.time|time:'H:i' }}">
+          <div id="time_error" class="error-msg"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Assign Agent *</label>
+        <select name="agent" id="agent" class="form-control" required>
+          <option value="">Select Agent</option>
+          {% for agent in agents %}
+            <option value="{{ agent.id }}" {% if campaign.agent.id == agent.id %}selected{% endif %}>{{ agent.user.get_full_name }}</option>
+          {% endfor %}
+        </select>
+        <div id="agent_error" class="error-msg"></div>
+      </div>
+
+
+
+<div class="form-group text-center">
+  <label style="font-weight: 600;">Change Image</label>
+  
+  <div style="margin: 10px 0;">
+    <img 
+      id="previewImage"
+      src="{% if campaign.image %}{{ campaign.image.url }}{% else %}https://via.placeholder.com/150{% endif %}"
+      alt="Preview"
+      style="max-width: 280px; height: auto; border-radius: 6px; border: 1px solid #ccc;"
+    />
+  </div>
+
+  <input 
+    type="file" 
+    name="image" 
+    id="image" 
+    class="form-control-file"
+    accept="image/*"
+  >
+  <div id="image_error" class="error-msg"></div>
+</div>
+
+
+      <div class="text-center mt-3">
+        <button type="submit" class="btn btn-primary px-4">Update Campaign</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script>
+
+  /* sidebar toggle */
+  const sidebar = document.getElementById('sidebar'),
+        toggle = document.getElementById('sidebarToggle'),
+        overlay = document.getElementById('overlay');
+
+  toggle.onclick = () => {
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+  };
+  overlay.onclick = () => {
+    sidebar.classList.remove('show');
+    overlay.classList.remove('show');
+  };
+
+  /* simple client‑side validation */
+  const form = document.getElementById('editCampaignForm');
+  form.addEventListener('submit', e => {
+    let ok = true;
+    ['name','place','description','date','time','agent'].forEach(id => {
+      const el = document.getElementById(id),
+            err = document.getElementById(id + '_error');
+      if(!el.value.trim()) {
+        err.textContent = 'Required';
+        ok = false;
+      } else {
+        err.textContent = '';
+      }
+    });
+    if(!ok) e.preventDefault();
+  });
+</script>
+<script>
+  document.getElementById("image").addEventListener("change", function () {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      document.getElementById("previewImage").src = e.target.result;
+    };
+    if (this.files[0]) {
+      reader.readAsDataURL(this.files[0]);
+    }
+  });
+</script>
+
+</body>
+</html>

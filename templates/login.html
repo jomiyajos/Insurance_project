@@ -1,0 +1,189 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <style>
+    body {
+      background: #f0f4f8;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-container {
+      max-width: 420px;
+      margin: 80px auto 40px;
+      flex-grow: 1;
+    }
+
+    .card {
+      border: none;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      padding: 30px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+      color: #4a69bd;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      background-color: #f7faff;
+      border: 1px solid #cfd8dc;
+      padding-right: 40px; /* space for the eye icon */
+    }
+
+    .form-control:focus {
+      border-color: #4a69bd;
+      box-shadow: 0 0 0 0.2rem rgba(74, 105, 189, 0.25);
+    }
+
+    .btn-custom {
+      background-color: #4a69bd;
+      color: white;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 10px;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .btn-custom:hover {
+      background-color: #3b5998;
+    }
+
+    .alert {
+      border-radius: 10px;
+    }
+
+         footer {
+      background-color: #232326;
+      color: #ffffffcc;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+      user-select: none;
+    }
+    footer a {
+      color: #d1d9ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover {
+      text-decoration: underline;
+      color: #a1b0ff;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      user-select: none;
+      stroke-width: 2;
+    }
+    .toggle-password svg {
+        margin-top: 9px;
+      display: block;
+      width: 120%;
+      height: 130%;
+      stroke: #4a69bd;
+      fill: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" href="/">TrustEase</a>
+    <div class="ml-auto">
+      <a href="{% url 'landing' %}" class="btn btn-outline-light">Home</a>
+    </div>
+  </nav>
+
+  <div class="container login-container">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Login</h3>
+        {% if messages %}
+          {% for msg in messages %}
+            <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" class="form-control" required />
+          </div>
+          <div class="form-group password-wrapper">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control" id="password" required />
+            <span class="toggle-password" id="togglePassword" title="Show/Hide Password">
+  <svg viewBox="0 0 24 24" stroke="#4a69bd" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" >
+    <path id="eye" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="#4a69bd" fill="none"/>
+    <circle id="pupil" cx="12" cy="12" r="3" stroke="#4a69bd" fill="#4a69bd"/>
+    <line id="slash" x1="4" y1="20" x2="20" y2="4" stroke="#4a69bd" style="display:none"/>
+  </svg>
+</span>
+
+          </div>
+          <button type="submit" class="btn btn-custom btn-block">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- <footer>
+    &copy; 2025 TrustEase &nbsp;|&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms">Terms of Service</a>
+  </footer> -->
+
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+const passwordInput = document.getElementById('password');
+const eye = togglePassword.querySelector('#eye');
+const pupil = togglePassword.querySelector('#pupil');
+const slash = togglePassword.querySelector('#slash');
+
+togglePassword.addEventListener('click', () => {
+  const isPassword = passwordInput.type === 'password';
+  passwordInput.type = isPassword ? 'text' : 'password';
+
+  if (isPassword) {
+    eye.style.display = 'none';
+    pupil.style.display = 'none';
+    slash.style.display = 'block';
+  } else {
+    eye.style.display = 'block';
+    pupil.style.display = 'block';
+    slash.style.display = 'none';
+  }
+});
+
+  </script>
+
+</body>
+</html>

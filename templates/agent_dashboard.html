@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Dashboard</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+.wrapper {
+  display: flex;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+
+
+.sidebar {
+  width: 240px;
+  background-color: #042d56;
+  color: #fff;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  height: 100vh;
+  padding-top: 56px; /* <-- Add this */
+  position: fixed; /* Optional for mobile handling */
+  top: 0;
+  left: 0;
+}
+@media (min-width: 769px) {
+  .main-content {
+    margin-left: 240px; /* matches sidebar width */
+  }
+}
+
+    .sidebar h4 {
+      padding: 20px;
+      margin: 0;
+      text-align: center;
+      background-color: #fdfeff;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 15px 20px;
+      color: #ffffff;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .sidebar a.active,
+    .sidebar a:hover {
+      background-color: #085099ba;
+      color: #fff;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 20px;
+      margin-top: 56px;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1001;
+      height: 56px;
+      background-color: #042d56;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .toggle-btn {
+      font-size: 1.2rem;
+      background: none;
+      border: none;
+      color: #fff;
+      margin-right: 20px;
+      display: none;
+    }
+
+.card-box {
+  background: #e1e0e0;
+  border-radius: 12px;
+  padding: 30px 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  border: 1px solid #e2e6ea;
+}
+
+.card-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card-box .icon-circle {
+  width: 60px;
+  height: 60px;
+  background-color: #e6f4ea;
+  color: #28a745;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.card-box h5 {
+  font-size: 1.1rem;
+  color: #042d56;
+  margin-bottom: 8px;
+}
+
+.card-box h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #212529;
+}
+
+.card-box .btn {
+  margin-top: 15px;
+  border-radius: 20px;
+  font-weight: 500;
+  padding: 6px 20px;
+}
+
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 56px;
+        height: calc(100% - 56px);
+        z-index: 1000;
+      }
+
+      .sidebar.show {
+        left: 0;
+      }
+
+      .toggle-btn {
+        display: inline-block;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <button class="toggle-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+  <span>Agent Panel — Welcome, {{ user.get_full_name }}</span>
+</div>
+
+<div class="wrapper">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    
+    <a href="{% url 'agent_dashboard' %}" class="active"><i class="fas fa-home mr-2"></i>Dashboard</a>
+    <a href="{% url 'assigned_campaigns' %}"><i class="fas fa-bullhorn mr-2"></i>Campaigns</a>
+    <a href="{% url 'agent_view_clients' %}"><i class="fas fa-users mr-2"></i>Clients</a>
+    <a href="{% url 'view_profile' %}"><i class="fas fa-user-circle mr-2"></i>Profile</a>
+    <a href="{% url 'edit_profile' %}"><i class="fas fa-user-edit mr-2"></i>Edit Profile</a>
+    <a href="{% url 'reset_password' %}"><i class="fas fa-key mr-2"></i>Reset Password</a>
+
+    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    {% if messages %}
+      {% for m in messages %}
+        <div class="alert alert-{{ m.tags }}">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+<h4 style="text-align: center;margin-bottom: 38px;margin-top: 10px;">Welcome, {{ user.get_full_name }}</h4>
+    <div class="row">
+  <div class="col-md-6 mb-4">
+    <div class="card-box">
+      <div class="icon-circle"><i class="fas fa-bullhorn"></i></div>
+      <h5>Campaigns</h5>
+      <h2>{{ campaigns }}</h2>
+      <a href="{% url 'assigned_campaigns' %}" class="btn btn-outline-success btn-sm">View</a>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <div class="card-box">
+      <div class="icon-circle"><i class="fas fa-users"></i></div>
+      <h5>Clients</h5>
+      <h2>{{ clients }}</h2>
+      <a href="{% url 'agent_view_clients' %}" class="btn btn-outline-success btn-sm">View</a>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+  }
+</script>
+</body>
+</html>

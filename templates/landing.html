@@ -1,0 +1,755 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrustEase</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .hero {
+      position: relative;
+      height: 95vh;
+      background: url("{% static 'images/hero.jpg' %}") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 100%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 0;
+    }
+    
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      padding: 20px;
+      max-width: 700px;
+    }
+
+    .hero-content h1 {
+      font-weight: 700;
+      font-size: 3rem;
+      color: #e4ddddc0;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #ecf0f4af;
+      font-style: italic;
+    }
+
+    .hero-content .btn {
+      margin-top: 15px;
+      padding: 10px 24px;
+      font-weight: 600;
+      border-radius: 8px;
+      background-color: #4a69bd;
+      border: none;
+    }
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    padding: 80px 20px;
+    background-position: top;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+
+    .card-soft {
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.06);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card-soft:hover {
+      transform: translateY(-6px);
+    }
+
+    .card-soft.life { background:#e3f0ff; }
+    .card-soft.health { background:#e7f7f0; }
+    .card-soft.general { background:#fff7e2; }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      text-align: center;
+    }
+
+    .card-body .btn-info {
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background-color: #0c7878;
+      color: white;
+      border: none;
+      transition: background-color 0.3s ease;
+      margin-top: 12px;
+    }
+
+    .btn-info:hover {
+      background-color: #095a5a;
+    }
+
+    .badge-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 50rem;
+    }
+
+    #details {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .more-info-card {
+      max-width: 800px;
+      width: 100%;
+      border-radius: 14px;
+      background-color: #f0f7ff;
+      padding: 25px 30px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .btn-close-detail {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: none;
+      border: none;
+      color: #dc3545;
+      cursor: pointer;
+      float: right;
+    }
+
+    footer {
+      background-color: #232326;
+      color: #ffffffcc;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #d1d9ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      color: #a1b0ff;
+      text-decoration: underline;
+    }
+    @keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tagline-heading {
+  font-weight: 700;
+  font-size: 2rem;
+  color: #4a69bd;
+  letter-spacing: 1.2px;
+  margin-bottom: 0.3rem;
+  font-family: 'Rubik', sans-serif;
+}
+
+.tagline-underline {
+  width: 90px;
+  height: 4px;
+  background: #4a69bd;
+  border-radius: 3px;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 2px 6px rgba(74, 105, 189, 0.5);
+}
+
+.tagline-subtitle {
+  font-size: 1rem;
+  color: #666;
+  font-style: italic;
+  max-width: 600px;
+ margin: 2rem auto 6rem auto;
+   line-height: 1.4;
+}
+
+
+.hero-content h1 {
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.hero-content p {
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.6s;
+  opacity: 0;
+}
+
+.hero-content .btn {
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1s;
+  opacity: 0;
+}
+.trustease-section {
+  background-color: #f8f9fa;
+  border-top: 1px solid #1b6bc0;
+  border-bottom: 1px solid  #1b6bc0;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color:  #4a69bd;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-description {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-bottom: 1.5rem;
+}
+
+.section-features li {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.trustease-img {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  width: 450px;
+}
+
+.trustease-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" href="/">TrustEase</a>
+    <div class="ml-auto">
+      <a href="{% url 'login' %}" class="btn btn-outline-light">Login</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to TrustEase</h1>
+      <p>Your trusted insurance partner</p>
+      <a href="{% url 'login' %}" class="btn btn-primary">Get Started</a>
+    </div>
+  </section>
+
+<!-- TAGLINE -->
+<div class="container text-center mt-5 mb-4">
+  <h4 class="tagline-heading mx-auto">Your Trusted Insurance Partner</h4>
+  <div class="tagline-underline mx-auto"></div>
+  <p class="tagline-subtitle mx-auto">Reliable, Transparent, and Tailored Insurance Solutions for Your Peace of Mind.</p>
+</div>
+
+<!-- CARDS -->
+<div id="insurance-cards" class="container text-center">
+  <div class="row">
+
+      
+
+      <div class="col-md-4 mb-4">
+        <div class="card card-soft health h-100">
+          <div class="card-body">
+            <h5>Health Insurance</h5>
+            <p>Medical support when needed</p>
+            <button class="btn btn-info btn-toggle" data-type="Health Insurance">More Info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card card-soft life h-100">
+          <div class="card-body">
+            <h5>Life Insurance</h5>
+            <p>Secure your family's future</p>
+            <button class="btn btn-info btn-toggle" data-type="Life Insurance">More Info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card card-soft general h-100">
+          <div class="card-body">
+            <h5>General Insurance</h5>
+            <p>Protect your travel, home, and more</p>
+            <button class="btn btn-info btn-toggle" data-type="General Insurance">More Info</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <div id="details"></div>
+  </div>
+<!-- Add this inside your HTML body -->
+<section class="trustease-section py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Secure Your Future with TrustEase</h2>
+
+    <div class="row align-items-center">
+      <!-- Left Image -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="{% static 'images/insurance-banner.jpg' %}" alt="TrustEase Insurance" class="img-fluid rounded trustease-img">
+      </div>
+      <!-- Right Text -->
+      <div class="col-md-6">
+        <p class="section-description mb-4">
+          At TrustEase, we make insurance simple, transparent, and tailored just for you. Whether it's life, health, or property — our expert guidance ensures you're always covered with confidence.
+        </p>
+        <ul class="section-features list-unstyled">
+          <li><i class="text-success mr-2">&#10003;</i> Instant paperless policy issuance</li>
+          <li><i class="text-success mr-2">&#10003;</i> Trusted support 24/7</li>
+          <li><i class="text-success mr-2">&#10003;</i> Transparent claim tracking</li>
+          <li><i class="text-success mr-2">&#10003;</i> Best-in-class policy benefits</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- TESTIMONIALS -->
+  <section class="py-5" style="background-color: #f9f9fb;">
+    <div class="container">
+      <h2 class="text-center mb-5 font-weight-bold" style="color: #4a69bd;">What Our Clients Say</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card p-4 shadow-sm border-0" style="background-color: #ffffff; border-radius: 14px;">
+            <div class="card-body">
+              <h5 class="font-weight-bold mb-2" style="color: #3c8268;">Aarav Mehta</h5>
+              <p class="text-muted">Business Owner</p>
+              <p class="text-dark font-italic">“TrustEase made insurance easy and stress-free. I feel confident knowing my business is protected.”</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card p-4 shadow-sm border-0" style="background-color: #ffffff; border-radius: 14px;">
+            <div class="card-body">
+              <h5 class="font-weight-bold mb-2" style="color: #3c8268;">Neha Sharma</h5>
+              <p class="text-muted">IT Professional</p>
+              <p class="text-dark font-italic">“Excellent customer service and plans. The health coverage was there exactly when I needed it.”
+</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card p-4 shadow-sm border-0" style="background-color: #ffffff; border-radius: 14px;">
+            <div class="card-body">
+              <h5 class="font-weight-bold mb-2" style="color: #3c8268;">Ravi Patel</h5>
+              <p class="text-muted">Freelancer</p>
+              <p class="text-dark font-italic">“Affordable and transparent policies. TrustEase has my full trust for all future coverage needs.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+ <!-- FOOTER -->
+<footer class="footer mt-5 pt-5 pb-4 " style="background-color: #232326;color:#eee8e8;">
+  <div class="container">
+    <div class="row text-md-left text-center">
+
+      <!-- Company Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="mb-3 font-weight-bold">TrustEase</h5>
+        <p>Reliable insurance solutions to safeguard your future. We're committed to trust, transparency, and tailored coverage.</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="mb-3 font-weight-bold">Contact Us</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <i class="fas fa-map-marker-alt mr-2"></i>
+            123 Trust Street, Secure City, IN 560001
+          </li>
+          <li class="mb-2">
+            <i class="fas fa-phone mr-2"></i>
+            <a href="tel:+911234567890" style="color:#eee8e8;">+91 12345 67890</a>
+          </li>
+          <li class="mb-2">
+            <i class="fas fa-envelope mr-2"></i>
+            <a href="mailto:support@trustease.com" style="color:#eee8e8;">support@trustease.com</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-md-4 mb-4 text-md-left text-center" style="color:#eee8e8;">
+        <h5 class="mb-3 font-weight-bold">Follow Us</h5>
+        <a href="#" class="text-white mr-3" title="Facebook">
+          <i class="fab fa-facebook fa-lg" style="color: #eee8e8;"></i>
+        </a>
+        <a href="#" class="text-white mr-3" title="Twitter">
+          <i class="fab fa-twitter fa-lg"style="color:#eee8e8;"></i>
+        </a>
+        <a href="#" class="text-white mr-3" title="Instagram">
+          <i class="fab fa-instagram fa-lg" style="color:#eee8e8;"></i>
+        </a>
+        <a href="#" class="text-white" title="LinkedIn">
+          <i class="fab fa-linkedin fa-lg"  style="color:#eee8e8;"></i>
+        </a>
+      </div>
+    </div>
+
+    <hr class="bg-light" />
+    <div class="text-center pt-2 small">
+      &copy; 2025 <strong>TrustEase</strong>. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+  <script>
+const detailMap = {
+  "Life Insurance": `
+    <div class="container">
+      <h4 class="text-center font-weight-bold mb-4" style="color:#1f2b55;">Secure Your Family's Future with Life Insurance</h4>
+      <div class="row">
+        <!-- Card 1 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #eef6ff;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-piggy-bank fa-2x mr-3 text-primary"></i>
+              <div>
+                <h5 class="font-weight-bold">Financial Security</h5>
+                <p>Life insurance provides financial security for your family if something happens to you. It compensates for lost income, allowing your loved ones to cover daily costs, pay off debts, and continue their standard of living without interruption.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #eef6ff;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-hand-holding-usd fa-2x mr-3 text-primary"></i>
+              <div>
+                <h5 class="font-weight-bold">Guaranteed Returns</h5>
+                <p>Guaranteed returns in life insurance refer to policies that offer a fixed payout or assured rate of return. These plans deliver consistent and reliable income, making them suitable for conservative investors looking for low-risk investment choices.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #eef6ff;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-user-shield fa-2x mr-3 text-primary"></i>
+              <div>
+                <h5 class="font-weight-bold">Peace of Mind</h5>
+                <p>Knowing your family's financial future is protected provides peace of mind. Life insurance helps you plan responsibly and reduces the stress your loved ones may face during difficult times.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #eef6ff;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-file-contract fa-2x mr-3 text-primary"></i>
+              <div>
+                <h5 class="font-weight-bold">Flexible Plans</h5>
+                <p>Life insurance offers various plan options tailored to your needs, whether term insurance, whole life, or endowment policies. This flexibility helps you choose the best coverage for your lifestyle and goals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #eef6ff;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-calculator fa-2x mr-3 text-primary"></i>
+              <div>
+                <h5 class="font-weight-bold">Tax Benefits</h5>
+                <p>Premiums paid for life insurance policies often qualify for tax deductions, helping you save money while securing your family's financial future.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #eef6ff;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-briefcase fa-2x mr-3 text-primary"></i>
+              <div>
+                <h5 class="font-weight-bold">Legacy Planning</h5>
+                <p>Life insurance can be a tool for estate planning, ensuring your assets are passed on smoothly to your heirs without financial complications.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-2">
+        <button class="btn btn-outline-danger btn-sm" onclick="hideDetails()">Close</button>
+      </div>
+    </div>
+  `,
+
+  "Health Insurance": `
+    <div class="container">
+      <h4 class="text-center font-weight-bold mb-4" style="color:#146c43;">Comprehensive Health Protection for You and Your Family</h4>
+      <div class="row">
+        <!-- Card 1 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #e7f7f0;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-hospital-symbol fa-2x mr-3 text-success"></i>
+              <div>
+                <h5 class="font-weight-bold">Extensive Medical Coverage</h5>
+                <p>Health insurance plans cover a wide range of medical expenses including hospitalization, surgeries, diagnostic tests, etc. They ensure you receive the best care without worrying about the financial burden.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #e7f7f0;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-briefcase-medical fa-2x mr-3 text-success"></i>
+              <div>
+                <h5 class="font-weight-bold">Convenient Benefits</h5>
+                <p>Enjoy cashless hospitalization at network hospitals, pre and post-hospitalization coverage, and free annual health check-ups. Our hassle-free claim process helps you get support quickly when you need it most.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #e7f7f0;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-heartbeat fa-2x mr-3 text-success"></i>
+              <div>
+                <h5 class="font-weight-bold">Preventive Care</h5>
+                <p>Many health insurance plans include coverage for preventive services such as vaccinations, screenings, and wellness programs to help you maintain good health and catch issues early.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #e7f7f0;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-user-nurse fa-2x mr-3 text-success"></i>
+              <div>
+                <h5 class="font-weight-bold">Family Coverage</h5>
+                <p>Health insurance policies can be extended to cover your spouse, children, and sometimes parents, offering your entire family protection against unexpected medical expenses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #e7f7f0;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-prescription-bottle-alt fa-2x mr-3 text-success"></i>
+              <div>
+                <h5 class="font-weight-bold">Medication Coverage</h5>
+                <p>Some health plans include coverage for prescribed medications, helping to reduce out-of-pocket expenses for ongoing treatments and chronic conditions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #e7f7f0;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-brain fa-2x mr-3 text-success"></i>
+              <div>
+                <h5 class="font-weight-bold">Mental Health Support</h5>
+                <p>Increasingly, health insurance plans are including mental health services, such as counseling and therapy, to support your overall well-being.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-2">
+        <button class="btn btn-outline-danger btn-sm" onclick="hideDetails()">Close</button>
+      </div>
+    </div>
+  `,
+
+  "General Insurance": `
+    <div class="container">
+      <h4 class="text-center font-weight-bold mb-4" style="color:#a36f00;">Protect What Matters Most – Home, Travel, and More</h4>
+      <div class="row">
+        <!-- Card 1 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #fff7e2;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-home fa-2x mr-3 text-warning"></i>
+              <div>
+                <h5 class="font-weight-bold">Home and Property Protection</h5>
+                <p>Safeguard your home and belongings against damage or loss from fire, theft, natural disasters, and other unforeseen events. Our general insurance plans provide peace of mind for your most valuable assets.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #fff7e2;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-plane fa-2x mr-3 text-warning"></i>
+              <div>
+                <h5 class="font-weight-bold">Travel and Motor Coverage</h5>
+                <p>Whether traveling for business or leisure, protect yourself with travel insurance that covers trip cancellations, medical emergencies, and lost luggage. Motor insurance keeps your vehicle covered against accidents and theft.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #fff7e2;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-shield-alt fa-2x mr-3 text-warning"></i>
+              <div>
+                <h5 class="font-weight-bold">Liability Protection</h5>
+                <p>General insurance policies often include liability coverage, protecting you against legal claims from accidents or damages caused to others, helping you avoid costly lawsuits.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #fff7e2;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-clipboard-check fa-2x mr-3 text-warning"></i>
+              <div>
+                <h5 class="font-weight-bold">Quick and Fair Claims</h5>
+                <p>We prioritize fast claim settlements with transparent processes, so you can recover from losses swiftly and with confidence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #fff7e2;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-car-crash fa-2x mr-3 text-warning"></i>
+              <div>
+                <h5 class="font-weight-bold">Vehicle Damage Protection</h5>
+                <p>Protect your vehicle from damages caused by accidents, natural disasters, or vandalism with our comprehensive motor insurance policies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-6 mb-4">
+          <div class="p-4 rounded shadow-sm" style="background-color: #fff7e2;">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-suitcase-rolling fa-2x mr-3 text-warning"></i>
+              <div>
+                <h5 class="font-weight-bold">Business and Commercial Insurance</h5>
+                <p>Protect your business assets, equipment, and liability with specialized commercial insurance plans tailored to your needs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-2">
+        <button class="btn btn-outline-danger btn-sm" onclick="hideDetails()">Close</button>
+      </div>
+    </div>
+  `
+};
+
+    let active = null;
+    const details = document.getElementById('details');
+    const toggles = document.querySelectorAll('.btn-toggle');
+
+function hideDetails() {
+  details.innerHTML = '';
+  active = null;
+  document.getElementById('insurance-cards').scrollIntoView({ behavior: 'smooth' });
+}
+
+
+
+    toggles.forEach(btn => {
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', () => {
+    const type = btn.dataset.type;
+    const isActive = active === type;
+    if (isActive) {
+      hideDetails();
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      details.innerHTML = detailMap[type];
+      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      active = type;
+      toggles.forEach(b => b.setAttribute('aria-expanded', 'false'));
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+  </script>
+</body>
+</html>
